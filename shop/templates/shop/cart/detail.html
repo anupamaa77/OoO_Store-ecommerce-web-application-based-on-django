@@ -1,0 +1,64 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Shopping Cart - OoO Store{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Your Shopping Cart</h1>
+
+{% if cart_items %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="50" height="50" style="object-fit: cover;">
+                    {{ item.product.name }}
+                </td>
+                <td>{{ item.quantity }}</td>
+                <td>Rs {{ item.product.price }}</td>
+                <td>Rs {{ item.total }}</td>
+                <td>
+                    <form method="post" action="{% url 'shop:cart_add' item.product.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-primary">+</button>
+                    </form>
+                    <form method="post" action="{% url 'shop:cart_remove_one' item.product.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-warning">-</button>
+                    </form>
+                    <form method="post" action="{% url 'shop:cart_remove' item.product.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to remove this item?')">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="text-end">
+    <h4>Total: Rs {{ total_price }}</h4>
+    <a href="{% url 'shop:checkout' %}" class="btn btn-success btn-lg">Checkout</a>
+    <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary">Continue Shopping</a>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+    <h3>Your cart is empty</h3>
+    <p>Add some products to your cart to see them here.</p>
+    <a href="{% url 'shop:product_list' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

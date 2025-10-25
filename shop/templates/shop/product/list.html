@@ -1,0 +1,38 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Shop - OoO Store{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Shop All Products</h1>
+
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-md-3 col-sm-6">
+        <div class="card h-100 shadow-sm border-0 product-card">
+            <div class="product-image-container"
+                 {% if product.image %}style="background-image: url('{{ product.image.url }}')"{% endif %}>
+                {% if not product.image %}
+                <span class="text-muted">No image</span>
+                {% endif %}
+            </div>
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="product-price">Rs {{ product.price }}</p>
+                <div class="btn-group">
+                    <a href="{% url 'shop:product_detail' product.id product.slug %}" class="btn btn-outline-primary btn-sm">View</a>
+                    <form method="post" action="{% url 'shop:cart_add' product.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p class="text-center">No products available.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

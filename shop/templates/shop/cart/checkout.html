@@ -1,0 +1,26 @@
+{% extends "base/base.html" %}
+{% block title %}Checkout - OoO Store{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Checkout</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <h4>Order Summary</h4>
+  <ul class="list-group mb-3">
+    {% for item in cart_items %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+      <span>Rs {{ item.total }}</span>
+    </li>
+    {% endfor %}
+    <li class="list-group-item d-flex justify-content-between fw-bold">
+      <span>Total</span>
+      <span>Rs {{ total_price }}</span>
+    </li>
+  </ul>
+  <button type="submit" class="btn btn-primary w-100">Place Order</button>
+</form>
+{% endblock %}
